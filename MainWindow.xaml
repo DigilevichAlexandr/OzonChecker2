@@ -1,0 +1,66 @@
+<Window x:Class="OzonChecker2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ozon Checker - Проверка наличия товаров" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="Ozon Checker - Проверка наличия товаров" 
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,20" 
+                   HorizontalAlignment="Center"/>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+            <Button x:Name="btnLoadFile" Content="Загрузить Excel файл" 
+                    Width="150" Height="30" Margin="0,0,10,0" Click="BtnLoadFile_Click"/>
+            <Button x:Name="btnStartCheck" Content="Начать проверку" 
+                    Width="150" Height="30" Margin="0,0,10,0" Click="BtnStartCheck_Click" IsEnabled="False"/>
+            <Button x:Name="btnStopCheck" Content="Остановить" 
+                    Width="100" Height="30" Margin="0,0,10,0" Click="BtnStopCheck_Click" IsEnabled="False"/>
+            <Button x:Name="btnExport" Content="Экспорт результатов" 
+                    Width="150" Height="30" Click="BtnExport_Click" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- Прогресс бар -->
+        <ProgressBar x:Name="progressBar" Grid.Row="1" Height="20" 
+                     Margin="0,10,0,0" Visibility="Collapsed"/>
+
+        <!-- Таблица результатов -->
+        <DataGrid x:Name="dataGrid" Grid.Row="2" AutoGenerateColumns="False" 
+                  IsReadOnly="True" GridLinesVisibility="All" 
+                  HeadersVisibility="Column" CanUserResizeRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Index}" Width="50"/>
+                <DataGridTemplateColumn Header="Переход" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Открыть" 
+                                    Click="OpenUrl_Click" 
+                                    Tag="{Binding Url}"
+                                    Width="70" Height="25"
+                                    Margin="2"
+                                    IsEnabled="{Binding IsUrlValid}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Ссылка" Binding="{Binding Url}" Width="300"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding InStock}" Width="100"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="100"/>
+                <DataGridTextColumn Header="Время проверки" Binding="{Binding CheckTime}" Width="150"/>
+                <DataGridTextColumn Header="Ошибка" Binding="{Binding Error}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Статус -->
+        <TextBlock x:Name="txtStatus" Grid.Row="3" Text="Готов к работе" 
+                   Margin="0,10,0,0" FontStyle="Italic"/>
+    </Grid>
+</Window>
